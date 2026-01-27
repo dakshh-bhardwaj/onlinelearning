@@ -1,3 +1,8 @@
+# Online Learning Platform Blueprint
+
+
+Live Deployment: [https://onlinelearning-teal.vercel.app](https://onlinelearning-teal.vercel.app)
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
