@@ -201,6 +201,8 @@ export default function CourseDetail({ params }) {
                 onClose={() => setIsModalOpen(false)}
                 courseTitle={course.title}
                 price={course.price}
+                level={course.level}
+                duration={course.duration}
             />
         </div>
     );
