@@ -31,15 +31,15 @@ export default function Home() {
   return (
     <div>
       {/* Hero Section */}
-      <section style={{ padding: '120px 0', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section style={{ padding: 'clamp(60px, 12vw, 120px) 0', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="container animate-fade-in">
           <h1 style={{ marginBottom: '24px', background: 'linear-gradient(to right, #fff, #a1a1aa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             Master Computer Science <br /> with AntiGravity.
           </h1>
-          <p style={{ fontSize: '1.25rem', maxWidth: '600px', margin: '0 auto 40px' }}>
+          <p style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', maxWidth: '600px', margin: '0 auto 40px' }}>
             Premium courses designed for the modern developer. Elevate your skills with industry-standard curriculum.
           </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+          <div className="hero-buttons" style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
             <Link href="/courses" className="btn btn-primary">
               Browse Courses
             </Link>
@@ -55,7 +55,7 @@ export default function Home() {
 
       {/* Featured Courses */}
       <section className="container" style={{ padding: '80px 20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', marginBottom: '40px' }}>
+        <div className="section-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', marginBottom: '40px' }}>
           <div>
             <h2 style={{ marginBottom: '8px' }}>Featured Courses</h2>
             <p style={{ margin: 0 }}>Hand-picked courses to get you started.</p>

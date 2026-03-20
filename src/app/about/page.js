@@ -7,7 +7,7 @@ export default function AboutPage() {
     return (
         <main>
             {/* Hero Section */}
-            <section style={{ padding: '120px 20px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+            <section style={{ padding: 'clamp(60px, 12vw, 120px) 20px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
                 <div style={{
                     position: 'absolute',
                     top: '-20%',
@@ -39,7 +39,7 @@ export default function AboutPage() {
 
             {/* Stats Section */}
             <section style={{ padding: '40px 20px', backgroundColor: '#09090b', borderTop: '1px solid #27272a', borderBottom: '1px solid #27272a' }}>
-                <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '40px', textAlign: 'center' }}>
+                <div className="container stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '40px', textAlign: 'center' }}>
                     <div>
                         <div style={{ fontSize: '3rem', fontWeight: '800', color: 'var(--primary)' }}>10k+</div>
                         <div style={{ color: '#a1a1aa', fontSize: '1rem', marginTop: '8px', textTransform: 'uppercase', letterSpacing: '2px' }}>Students</div>
@@ -113,7 +113,7 @@ export default function AboutPage() {
                             { name: 'David Chen', role: 'Lead Instructor', color: 'linear-gradient(135deg, #3b82f6, #2dd4bf)' },
                             { name: 'Elena Rodriguez', role: 'Community Manager', color: 'linear-gradient(135deg, #f59e0b, #ef4444)' }
                         ].map((member, i) => (
-                            <div key={i} className="glass-card" style={{ padding: '32px', textAlign: 'center', width: '300px' }}>
+                            <div key={i} className="glass-card team-card" style={{ padding: '32px', textAlign: 'center', width: '300px' }}>
                                 <div style={{ 
                                     width: '120px', 
                                     height: '120px', 

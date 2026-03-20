@@ -36,7 +36,7 @@ export default function AdminDashboard() {
             const data = await res.json();
 
             if (data.success) {
-                alert(`Success! ${action === 'approve' ? 'Receipt email sent. ' : ''}${data.previewUrl ? '\\n\\nEmail Preview:\\n' + data.previewUrl : ''}`);
+                alert(`Success! Enrollment has been ${action}d.`);
                 fetchEnrollments();
             } else {
                 alert(`Error: ${data.error}`);
@@ -61,7 +61,8 @@ export default function AdminDashboard() {
                     <p style={{ color: '#a1a1aa' }}>No requested enrollments yet.</p>
                 </div>
             ) : (
-                <table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: '#18181b', borderRadius: '12px', overflow: 'hidden' }}>
+                <div className="admin-table-wrapper">
+                <table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: '#18181b', borderRadius: '12px', overflow: 'hidden', minWidth: '700px' }}>
                     <thead style={{ background: '#27272a', textAlign: 'left' }}>
                         <tr>
                             <th style={{ padding: '16px', color: '#e4e4e7' }}>Date</th>
@@ -115,6 +116,7 @@ export default function AdminDashboard() {
                         ))}
                     </tbody>
                 </table>
+                </div>
             )}
         </div>
     );

@@ -45,56 +45,62 @@ export default function PaymentModal({ isOpen, onClose, courseTitle, price, leve
     };
 
     const handlePrint = () => {
-        const printWindow = window.open('', '', 'height=800,width=800');
-        printWindow.document.write(`
-            <html>
-                <head>
-                    <title>Receipt - ${courseTitle}</title>
-                    <style>
-                        body { background-color: #f4f4f5; margin: 0; padding: 40px; font-family: Arial, sans-serif; }
-                        .receipt-card { background-color: #ffffff; padding: 40px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-                        h1 { color: #4F46E5; margin-top: 0; font-size: 28px; border-bottom: none; }
-                        p { font-size: 16px; line-height: 1.5; color: #3f3f46; margin-top: 0; }
-                        hr { border: none; border-top: 1px solid #e4e4e7; margin: 24px 0; }
-                        h3 { color: #18181b; margin-bottom: 16px; font-size: 18px; }
-                        table { width: 100%; border-collapse: collapse; }
-                        td { padding: 10px 0; }
-                        .label { color: #71717a; font-weight: bold; width: 40%; }
-                        .val { color: #18181b; }
-                        .price-val { color: #10b981; font-weight: bold; }
-                        @media print {
-                            body { background-color: #ffffff; padding: 0; }
-                            .receipt-card { box-shadow: none; padding: 0; max-width: 100%; }
-                        }
-                    </style>
-                </head>
-                <body>
-                    <div class="receipt-card">
-                        <h1>Enrollment Pending...</h1>
-                        <p>Hi ${name || 'there'},</p>
-                        <p>We have received your enrollment request and payment screenshot for <strong>${courseTitle}</strong>.</p>
-                        <hr />
-                        <h3>Request Details:</h3>
-                        <table>
-                            <tr><td class="label">Course:</td><td class="val">${courseTitle}</td></tr>
-                            <tr><td class="label">Level:</td><td class="val">${level || 'Standard'}</td></tr>
-                            <tr><td class="label">Duration:</td><td class="val">${duration || 'Standard'}</td></tr>
-                            <tr><td class="label">Amount Paid:</td><td class="price-val">${price}</td></tr>
-                            <tr><td class="label">Request Date:</td><td class="val">${new Date().toLocaleString()}</td></tr>
-                        </table>
-                        <hr />
-                        <p>You will soon receive your course materials and an official confirmation receipt at <strong>${email}</strong> once our team verifies your payment screenshot.</p>
-                        <p>Best Regards,<br /><strong>The Skillshare Plus Team</strong></p>
-                    </div>
-                </body>
-            </html>
-        `);
-        printWindow.document.close();
-        printWindow.focus();
-        setTimeout(() => {
-            printWindow.print();
-            printWindow.close();
-        }, 500);
+        const receiptHTML = `<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Receipt - ${courseTitle}</title>
+        <style>
+            body { background-color: #f4f4f5; margin: 0; padding: 24px; font-family: Arial, sans-serif; }
+            .card { background: #fff; padding: 32px; border-radius: 8px; max-width: 560px; margin: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+            h1 { color: #4F46E5; margin: 0 0 16px; font-size: 24px; }
+            p { font-size: 15px; line-height: 1.6; color: #3f3f46; margin: 0 0 12px; }
+            hr { border: none; border-top: 1px solid #e4e4e7; margin: 20px 0; }
+            h3 { color: #18181b; margin: 0 0 12px; font-size: 16px; }
+            table { width: 100%; border-collapse: collapse; }
+            td { padding: 9px 0; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+            .label { color: #71717a; font-weight: bold; width: 45%; }
+            .val { color: #18181b; }
+            .price { color: #10b981; font-weight: bold; }
+            .footer { font-size: 13px; color: #71717a; margin-top: 8px; }
+            @media print {
+                body { background: #fff; padding: 0; }
+                .card { box-shadow: none; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h1>Enrollment Pending...</h1>
+            <p>Hi <strong>${name || 'Student'}</strong>,</p>
+            <p>We have received your enrollment request and payment screenshot for <strong>${courseTitle}</strong>.</p>
+            <hr />
+            <h3>Request Details:</h3>
+            <table>
+                <tr><td class="label">Course:</td><td class="val">${courseTitle}</td></tr>
+                <tr><td class="label">Level:</td><td class="val">${level || 'Standard'}</td></tr>
+                <tr><td class="label">Duration:</td><td class="val">${duration || 'Standard'}</td></tr>
+                <tr><td class="label">Amount Paid:</td><td class="price">${price}</td></tr>
+                <tr><td class="label">Request Date:</td><td class="val">${new Date().toLocaleString()}</td></tr>
+            </table>
+            <hr />
+            <p>You will soon receive your course materials and an official confirmation receipt at <strong>${email}</strong> once our team verifies your payment screenshot.</p>
+            <p class="footer">Best Regards,<br /><strong>The Skillshare Plus Team</strong></p>
+        </div>
+    </body>
+</html>`;
+
+        const blob = new Blob([receiptHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `receipt-${courseTitle.replace(/\s+/g, '-').toLowerCase()}.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        // Free up memory
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
     return (
@@ -111,14 +117,16 @@ export default function PaymentModal({ isOpen, onClose, courseTitle, price, leve
             zIndex: 1000,
             backdropFilter: 'blur(5px)'
         }} onClick={handleClose}>
-            <div style={{
+            <div className="modal-inner" style={{
                 backgroundColor: '#18181b',
                 padding: '32px',
                 borderRadius: '16px',
                 maxWidth: '400px',
                 width: '90%',
                 border: '1px solid #27272a',
-                position: 'relative'
+                position: 'relative',
+                maxHeight: '90vh',
+                overflowY: 'auto'
             }} onClick={(e) => e.stopPropagation()}>
                 
                 {!isEmailSubmitted ? (
